@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>HMA x LZ - Server Rules</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0f;
+    background-image:
+      radial-gradient(ellipse at top, #1a0a2e 0%, #0a0a0f 60%);
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 18px 0 10px;
+    border-bottom: 2px solid #ff6600;
+    margin-bottom: 18px;
+  }
+
+  .server-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #ff6600;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255,102,0,0.6);
+    letter-spacing: 2px;
+  }
+
+  .header h1 span {
+    color: #ff6600;
+  }
+
+  .subtitle {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ── Section cards ── */
+  .section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-left: 3px solid #ff6600;
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .section.admin-section {
+    border-left-color: #00bfff;
+  }
+
+  .section.punishment-section {
+    border-left-color: #ff3333;
+    background: rgba(255,50,50,0.04);
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ff6600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .admin-section .section-title {
+    color: #00bfff;
+  }
+
+  .punishment-section .section-title {
+    color: #ff4444;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,102,0,0.2);
+  }
+
+  .admin-section .section-title::after {
+    background: rgba(0,191,255,0.2);
+  }
+
+  /* ── Rule items ── */
+  .rule-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rule-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #ccc;
+  }
+
+  .rule-num {
+    min-width: 20px;
+    height: 20px;
+    background: rgba(255,102,0,0.15);
+    border: 1px solid rgba(255,102,0,0.3);
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ff6600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .admin-section .rule-num {
+    background: rgba(0,191,255,0.1);
+    border-color: rgba(0,191,255,0.3);
+    color: #00bfff;
+  }
+
+  .rule-list li .tag {
+    display: inline-block;
+    background: rgba(255,50,50,0.15);
+    border: 1px solid rgba(255,50,50,0.3);
+    color: #ff6666;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .rule-list li .tag.vip { background: rgba(255,215,0,0.1); border-color: rgba(255,215,0,0.3); color: #ffd700; }
+  .rule-list li .tag.kick { background: rgba(255,102,0,0.1); border-color: rgba(255,102,0,0.3); color: #ff8800; }
+
+  /* ── Punishment bar ── */
+  .punishment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .pun-badge {
+    background: rgba(255,50,50,0.1);
+    border: 1px solid rgba(255,50,50,0.25);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ff6666;
+    letter-spacing: 1px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 12px 0 4px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 8px;
+  }
+
+  .footer p {
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 1px;
+  }
+
+  .footer .discord {
+    color: #7289da;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="server-tag">Zombie Escape</div>
+    <h1>HMA <span>x</span> LZ</h1>
+    <div class="subtitle">SERVER RULES &nbsp;·&nbsp; READ BEFORE PLAYING</div>
+  </div>
+
+  <!-- General Rules -->
+  <div class="section">
+    <div class="section-title">&#9670; General Rules</div>
+    <ul class="rule-list">
+      <li>
+        <span class="rule-num">1</span>
+        <span><span class="tag">ban</span></span>
+        <span>Using any form of <strong style="color:#fff">Hack / Cheat / Script</strong> is strictly forbidden.</span>
+      </li>
+      <li>
+        <span class="rule-num">2</span>
+        <span><span class="tag kick">kick</span></span>
+        <span><strong style="color:#fff">Door blocking or breaking entities</strong> that harm your own team is not allowed.</span>
+      </li>
+      <li>
+        <span class="rule-num">3</span>
+        <span><span class="tag kick">kick</span></span>
+        <span>Do not press the <strong style="color:#fff">Escape button early</strong> — wait for your teammates.</span>
+      </li>
+      <li>
+        <span class="rule-num">4</span>
+        <span><span class="tag">ban</span></span>
+        <span><strong style="color:#fff">Zombie Boosting</strong> (assisting zombies in killing humans) is forbidden under any circumstances.</span>
+      </li>
+      <li>
+        <span class="rule-num">5</span>
+        <span><span class="tag kick">kick</span></span>
+        <span><strong style="color:#fff">Camping</strong> without purpose is not allowed — keep moving with your team.</span>
+      </li>
+      <li>
+        <span class="rule-num">6</span>
+        <span><span class="tag">ban</span></span>
+        <span>Do not bring up topics related to <strong style="color:#fff">Religion, Politics, or Racism</strong>.</span>
+      </li>
+      <li>
+        <span class="rule-num">7</span>
+        <span><span class="tag kick">kick</span></span>
+        <span><strong style="color:#fff">Insulting, harassing, or disrespecting</strong> other players is not tolerated.</span>
+      </li>
+      <li>
+        <span class="rule-num">8</span>
+        <span><span class="tag kick">kick</span></span>
+        <span><strong style="color:#fff">Advertising other servers</strong>, IP addresses, or external links is prohibited.</span>
+      </li>
+      <li>
+        <span class="rule-num">9</span>
+        <span><span class="tag kick">kick</span></span>
+        <span>Making <strong style="color:#fff">false reports</strong> against players or admins is not allowed.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- VIP / Admin Rules -->
+  <div class="section admin-section">
+    <div class="section-title">&#9670; VIP &amp; Admin Rules</div>
+    <ul class="rule-list">
+      <li>
+        <span class="rule-num">1</span>
+        <span><span class="tag vip">vip</span></span>
+        <span>Do not use <strong style="color:#fff">Double Jump</strong> to trigger nukes or other dangerous triggers.</span>
+      </li>
+      <li>
+        <span class="rule-num">2</span>
+        <span><span class="tag vip">vip</span></span>
+        <span>Do not <strong style="color:#fff">grab other players</strong> towards nukes or hazardous areas.</span>
+      </li>
+      <li>
+        <span class="rule-num">3</span>
+        <span><span class="tag">ban</span></span>
+        <span><strong style="color:#fff">Abusing Admin access</strong> is strictly prohibited — slap/kick/ban must be based on clear violations.</span>
+      </li>
+      <li>
+        <span class="rule-num">4</span>
+        <span><span class="tag">ban</span></span>
+        <span>Admins must maintain <strong style="color:#fff">proper language and conduct</strong> when interacting with players at all times.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Punishment -->
+  <div class="section punishment-section">
+    <div class="section-title">&#9670; Punishments</div>
+    <div class="punishment-list">
+      <span class="pun-badge">&#128263; GAG</span>
+      <span class="pun-badge">&#9889; SLAY</span>
+      <span class="pun-badge">&#128094; KICK</span>
+      <span class="pun-badge">&#128683; TEMPORARY BAN</span>
+      <span class="pun-badge">&#9940; PERMANENT BAN</span>
+      <span class="pun-badge">&#10060; VIP / ADMIN REMOVAL</span>
+    </div>
+    <p style="font-size:11px; color:#888; margin-top:10px;">
+      Punishment severity is determined by the nature of the violation and the player's history.
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Questions or want to report someone? Contact our admins on <span class="discord">Discord HMA x LZ</span></p>
+    <p style="margin-top:4px;">&#169; HMA x LZ Zombie Escape Server</p>
+  </div>
+
+</div>
+</body>
+</html>
